@@ -154,6 +154,58 @@
     .pi-tot td.p{color:#666;text-align:right;width:1%;white-space:nowrap;}
     .pi-tot td.t{font-weight:700;text-align:right;width:1%;}
   }
+
+  .pestanas{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:4;display:flex;gap:6px;background:var(--fondo);padding:10px 12px 6px;max-width:900px;margin:0 auto;}
+  .pestanas button,.pestanas a{flex:1;text-align:center;text-decoration:none;border:1px solid var(--borde2);background:#fff;color:var(--texto2);border-radius:12px;padding:10px 4px;font-weight:600;font-size:.92rem;}
+  .pestanas .act{background:var(--grafito);border-color:var(--grafito);color:#fff;}
+  main{padding-top:4px !important;}
+  .lote-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-left:5px solid var(--verde);}
+  .lote-bar .n{flex:1;min-width:0;}
+  .lote-bar small{display:block;font-size:.68rem;font-weight:700;letter-spacing:.06em;color:var(--verde);}
+  .lote-bar b{font-size:1.05rem;}
+  .btn-chico{border:1px solid var(--borde2);background:#fff;color:var(--texto);border-radius:10px;padding:8px 10px;font-size:.85rem;font-weight:600;}
+  .btn-verde{border:0;background:var(--verde);color:#fff;border-radius:12px;padding:12px 14px;font-weight:600;font-size:1rem;}
+  .contador{display:flex;gap:8px;margin:10px 0;}
+  .contador div{flex:1;background:#fff;border:1px solid var(--borde);border-radius:12px;padding:8px 10px;}
+  .contador small{display:block;font-size:.65rem;color:var(--suave);font-weight:600;letter-spacing:.04em;}
+  .contador b{font-size:1.25rem;}
+  .sin-lote{padding:22px 16px;text-align:center;}
+  .sin-lote p{color:var(--texto2);margin:0 0 14px;font-size:.92rem;}
+  #ultimo{margin:8px 2px 0;font-size:.9rem;color:var(--verde);font-weight:600;min-height:1.2em;}
+  .manual{display:flex;gap:8px;margin-top:10px;}
+  .manual input{flex:1;min-width:0;font-size:17px;padding:11px 12px;border:2px solid var(--borde2);border-radius:12px;outline:none;background:#fff;}
+  .manual input:focus{border-color:var(--acento);}
+  .manual button{flex:none;}
+  .item{padding:10px 12px;margin-top:8px;}
+  .item-top{display:flex;gap:8px;align-items:flex-start;}
+  .item-top .q{flex:1;min-width:0;}
+  .item-desc-art{font-weight:600;font-size:.95rem;}
+  .item-desc-art.sindato{color:var(--amarillo);}
+  .item-atributos{font-size:.83rem;color:var(--texto2);margin-top:2px;}
+  .item-precio{color:var(--texto);font-weight:600;}
+  .item-fecha{font-size:.72rem;color:var(--suave);margin-top:2px;word-break:break-all;}
+  .item-lince{font-size:.8rem;margin-top:2px;color:var(--texto2);}
+  .item .borrar{border:0;background:transparent;color:var(--suave);font-size:1.1rem;padding:2px 6px;}
+  .item-desc{width:100%;margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--borde);background:var(--gris);font-size:.88rem;}
+  .stepper{display:flex;align-items:center;gap:0;margin-top:8px;border:1px solid var(--borde2);border-radius:10px;overflow:hidden;width:max-content;}
+  .stepper button{border:0;background:#fff;width:44px;height:38px;font-size:1.2rem;font-weight:700;color:var(--acento);}
+  .stepper span{min-width:44px;text-align:center;font-weight:700;font-size:1.05rem;}
+  .vacio{color:var(--suave);text-align:center;padding:18px 6px;font-size:.9rem;}
+  .panel-lotes{padding:14px;margin-top:16px;}
+  .panel-lotes h2{margin:0 0 8px;font-size:1.05rem;}
+  .lote{border-top:1px solid var(--gris);padding:10px 0;}
+  .lote-nombre{font-weight:600;}
+  .etq{font-size:.62rem;font-weight:700;letter-spacing:.05em;border-radius:6px;padding:2px 6px;margin-left:8px;vertical-align:middle;}
+  .etq-abierto{background:#D1FAE5;color:var(--verde);}
+  .etq-cerrado{background:var(--gris);color:var(--texto2);}
+  .lote-info{font-size:.8rem;color:var(--texto2);margin-top:2px;}
+  .lote-acc{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+  .lote-acc button{border:1px solid var(--borde2);background:#fff;border-radius:10px;padding:8px 10px;font-size:.82rem;font-weight:600;color:var(--texto);}
+  .lote-acc .rojo{color:var(--rojo);}
+  .btn-ancho{width:100%;margin-top:8px;border:0;background:var(--acento);color:#fff;border-radius:12px;padding:12px;font-weight:600;}
+  .pie{text-align:center;color:var(--suave);font-size:.72rem;padding:18px 0 6px;}
+  #camCompo{margin-top:10px;}
+  #camCompo .btn-escanear{margin-top:0;}
   .arriba{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:0;background:var(--grafito);color:#fff;font-size:1.2rem;display:none;box-shadow:0 4px 12px rgba(0,0,0,.25);}
 </style>
 </head>
@@ -167,11 +219,17 @@
   <button id="btnInstalar">Instalar</button>
   <button id="btnRecargar" title="Volver a bajar el stock">⟳</button>
 </div>
+<nav class="pestanas">
+  <button type="button" data-p="consultar" class="act">🔍 Consultar</button>
+  <button type="button" data-p="contar">📦 Contar</button>
+  <a href="../comparar.html">📊 Comparar</a>
+</nav>
 
 <main>
+<div id="pConsultar">
   <section id="pantallaClave" class="card clave" style="display:none">
     <h2>🔒 Contraseña del stock</h2>
-    <p>Es la misma de "Consultar stock" de Control de Stock. Se pone una sola vez en este celular.</p>
+    <p>Se pone una sola vez en este celular. Para <b>Contar</b> no hace falta.</p>
     <input id="inputClave" type="password" autocomplete="current-password" placeholder="Contraseña">
     <button class="btn prim" id="btnClave">Entrar</button>
     <div id="errClave"></div>
@@ -189,18 +247,7 @@
         </label>
         <button class="btn prim" type="submit">Buscar</button>
       </form>
-      <button class="btn-escanear" id="btnEscanear" type="button">📷 Escanear etiqueta</button>
-      <div id="bloqueCamara">
-        <div class="camara"><video id="video" playsinline muted></video><div class="mira"></div></div>
-        <div id="estadoCam"></div>
-        <div id="diag"></div>
-        <div class="cam-botones">
-          <button id="btnDetener" type="button">■ Detener</button>
-          <button id="btnLuz" type="button" style="display:none">🔦 Luz</button>
-          <button id="btnZoom" type="button" style="display:none">🔍 Zoom</button>
-          <button id="btnCam" type="button" style="display:none">📷 Otra cámara</button>
-        </div>
-      </div>
+      <div id="lugarCamConsulta"></div>
       <div class="chips">
         <button class="chip" data-t="106.4478">106.4478 · un artículo</button>
         <button class="chip" data-t="106.4478 187.057">106.4478 187.057 · varios</button>
@@ -215,7 +262,51 @@
     <div class="acciones-res"><div id="resumenLinea"></div><button id="btnImprimir" type="button">🖨 Imprimir</button></div>
     <div id="resultados"><div class="mensaje">Escribí uno o varios artículos y tocá Buscar.</div></div>
   </section>
+</div>
+
+<div id="pContar" style="display:none">
+  <div class="card sin-lote" id="sinLote">
+    <p>No hay ningún lote abierto.<br>Un lote es una parte del local que contás de una vez (una pared, un mueble, el depósito…).</p>
+    <button class="btn-verde" id="btnNuevoLote" type="button">➕ Empezar lote nuevo</button>
+  </div>
+  <div id="zonaEscaneo" style="display:none">
+    <div class="card lote-bar">
+      <div class="n"><small>LOTE ABIERTO</small><b id="nombreLote"></b></div>
+      <button class="btn-chico" id="btnRenombrar" type="button">✏️ Nombre</button>
+      <button class="btn-chico" id="btnCerrarLote" type="button" style="background:var(--verde);border-color:var(--verde);color:#fff">✔ Cerrar</button>
+    </div>
+    <div class="contador">
+      <div><small>CÓDIGOS</small><b id="totalCodigos">0</b></div>
+      <div><small>UNIDADES</small><b id="totalUnidades">0</b></div>
+      <div><small>VALOR VENTA</small><b id="totalValor">$0</b></div>
+    </div>
+    <div id="lugarCamContar"></div>
+    <div id="ultimo"></div>
+    <form class="manual" id="formManual" autocomplete="off">
+      <input type="text" id="inputManual" placeholder="O escribí el código a mano" autocapitalize="characters">
+      <button class="btn prim" type="submit">Agregar</button>
+    </form>
+    <div id="lista"></div>
+  </div>
+  <div class="card panel-lotes" id="panelLotes"></div>
+</div>
+<div class="pie">Stock MIO · versión 2.0 · Consultar y Contar en una sola app</div>
 </main>
+<div id="camCompo">
+      <button class="btn-escanear" id="btnEscanear" type="button">📷 Escanear etiqueta</button>
+      <div id="bloqueCamara">
+        <div class="camara"><video id="video" playsinline muted></video><div class="mira"></div></div>
+        <div id="estadoCam"></div>
+        <div id="diag"></div>
+        <div class="cam-botones">
+          <button id="btnDetener" type="button">■ Detener</button>
+          <button id="btnLuz" type="button" style="display:none">🔦 Luz</button>
+          <button id="btnZoom" type="button" style="display:none">🔍 Zoom</button>
+          <button id="btnCam" type="button" style="display:none">📷 Otra cámara</button>
+        </div>
+      </div>
+</div>
+
 <button class="arriba" id="btnArriba" aria-label="Volver arriba">↑</button>
 
 <div class="velo" id="veloImp">
@@ -236,6 +327,7 @@
 <div id="hojaImpresion"></div>
 
 <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
+<script async src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
 <script>
   // articulos.js (catálogo) y comun.js están en la carpeta de Control de Stock.
   // Se cargan con la fecha en la dirección para no usar una copia vieja guardada.
@@ -250,7 +342,9 @@ const MAX_ARTICULOS = 60;
 let STOCK = null;   // { fecha, stock: { ART: [[color, talle, cant], ...] } }
 let POR_ART = {};
 let ULTIMOS = [];   // artículos de la última búsqueda (para imprimir)
-let MARCA = null;   // { articulo, color, talle, crudo } de la última etiqueta escaneada   // ART -> Map("color|talle" -> cant)
+let MARCA = null;
+let pestana = "consultar";   // "consultar" | "contar"
+window.COMBOS_DE = art => POR_ART[art] || null;   // { articulo, color, talle, crudo } de la última etiqueta escaneada   // ART -> Map("color|talle" -> cant)
 
 const b64aBytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
@@ -292,6 +386,7 @@ async function cargar(clave){
     $("fecha").className = "ok";
     verPantalla("stock");
     if($("entrada").value.trim()) consultar();
+    renderLista();
   }catch(e){
     if(e.clave){ try{ localStorage.removeItem(CLAVE_STOCK); }catch(x){} verPantalla("clave"); $("errClave").textContent = e.message; }
     else if(STOCK){ verPantalla("stock"); }
@@ -475,6 +570,7 @@ function alDetectar(texto){
   // la misma etiqueta frente a la cámara no se vuelve a procesar hasta que salga del recuadro más de 1 segundo
   if(texto === ultimoCodigo && ahora - ultimoTiempo < 1000){ ultimoTiempo = ahora; return; }
   ultimoCodigo = texto; ultimoTiempo = ahora;
+  if(pestana === "contar"){ agregarCodigo(texto, true); return; }
   if(navigator.vibrate) navigator.vibrate(80);
   beep();
   const l = leerCodigo(texto);
@@ -624,7 +720,7 @@ async function arrancarLector(){
     try{
       // solo la franja que se ve en pantalla (150 px de alto), con un poco de margen
       const altoVisible = video.clientWidth ? 150 * vw / video.clientWidth : vh * 0.3;
-      const bandH = Math.max(2, Math.min(vh, Math.round(altoVisible * 1.4)));
+      const bandH = Math.max(2, Math.min(vh, Math.round(altoVisible * (intentos % 4 === 0 ? 2.6 : 1.4))));
       const y0 = Math.round((vh - bandH) / 2);
       const k = vw < 1000 ? 2 : 1;
       _cv.width = vw * k; _cv.height = bandH * k;
@@ -652,14 +748,14 @@ function pintarBotones(){
 }
 
 async function iniciarCamara(){
-  if(!STOCK) return;
+  if(pestana === "consultar" && !STOCK) return;
   intentos = 0; detecciones = 0; descartadas = 0; resVideo = "";
   $("btnEscanear").style.display = "none";
   $("bloqueCamara").style.display = "block";   // el video tiene que estar visible para leer
   $("estadoCam").textContent = "Iniciando cámara…"; $("estadoCam").className = "";
   try{
     await arrancarLector();
-    $("estadoCam").textContent = "Apuntá al código de barra de la etiqueta";
+    $("estadoCam").textContent = pestana === "contar" ? "Apuntá a cada etiqueta: suma 1 por lectura" : "Apuntá al código de barra de la etiqueta";
     pintarBotones(); pintarDiag();
   }catch(err){
     await pararTodo();
@@ -780,6 +876,259 @@ $("btnCancelarImp").addEventListener("click", () => { $("veloImp").style.display
 $("veloImp").addEventListener("click", e => { if(e.target.id === "veloImp") $("veloImp").style.display = "none"; });
 $("btnHacerImp").addEventListener("click", imprimir);
 
+
+// ================= PESTAÑAS =================
+function irA(p){
+  if(p !== "consultar" && p !== "contar") p = "consultar";
+  if(p !== pestana && stream) detenerCamara();
+  pestana = p;
+  try{ localStorage.setItem("stockMioPestana", p); }catch(e){}
+  document.querySelectorAll(".pestanas button").forEach(b => b.classList.toggle("act", b.dataset.p === p));
+  $("pConsultar").style.display = p === "consultar" ? "block" : "none";
+  $("pContar").style.display = p === "contar" ? "block" : "none";
+  $(p === "contar" ? "lugarCamContar" : "lugarCamConsulta").appendChild($("camCompo"));
+  $("btnEscanear").textContent = p === "contar" ? "📷 Escanear etiquetas" : "📷 Escanear etiqueta";
+  $("estadoCam").textContent = ""; $("estadoCam").className = "";
+  if(p === "contar") renderContar();
+  if(location.hash) history.replaceState(null, "", location.pathname + location.search);
+}
+document.querySelectorAll(".pestanas button").forEach(b => b.addEventListener("click", () => irA(b.dataset.p)));
+
+// ================= CONTAR (lotes) =================
+// Igual que Control de Stock v14 y con los MISMOS datos guardados en el celular (no se pierde nada).
+// { lotes: [{id, nombre, creado, cerrado, items: {codigo: {cantidad, descripcion, primera, ultima}}}], activo: id|null }
+const CLAVE_LOTES = "controlStockLotes_v2";
+let estado = { lotes: [], activo: null };
+try{ estado = JSON.parse(localStorage.getItem(CLAVE_LOTES)) || estado; }catch(e){}
+let datos = {};
+
+function loteActivo(){ return estado.lotes.find(l => l.id === estado.activo && !l.cerrado) || null; }
+function guardarLotes(){
+  try{ localStorage.setItem(CLAVE_LOTES, JSON.stringify(estado)); }catch(e){ alert("No se pudo guardar en el celular: " + e.message); }
+}
+function datosDe(codigo){
+  const a = leerCodigo(codigo);
+  const info = infoArticulo(a.articulo);
+  return Object.assign(a, { desc: info.desc, precio: info.precio, nombreColor: nombreColor(a.color) });
+}
+function renglonesDe(lote){
+  return Object.keys(lote.items).map(codigo => {
+    const a = leerCodigo(codigo);
+    return { articulo: a.articulo, color: a.color, talle: a.talle, cantidad: lote.items[codigo].cantidad, codigo, nota: lote.items[codigo].descripcion || "" };
+  });
+}
+function formatoFecha(iso){
+  const d = new Date(iso);
+  return d.toLocaleDateString("es-AR") + " " + d.toLocaleTimeString("es-AR", {hour:"2-digit", minute:"2-digit"});
+}
+// cuánto hay en LINCE de ese artículo/color/talle (solo si el stock está cargado)
+function enLince(d){
+  if(!STOCK) return null;
+  const m = POR_ART[d.articulo];
+  if(!m) return 0;
+  return m.get(d.color + "|" + d.talle) || 0;
+}
+
+function agregarCodigo(codigo, desdeCamara){
+  codigo = (codigo || "").trim();
+  if(!codigo) return;
+  if(!loteActivo()){ alert("Primero empezá un lote."); return; }
+  const ahora = new Date().toISOString();
+  if(datos[codigo]){ datos[codigo].cantidad += 1; datos[codigo].ultima = ahora; }
+  else datos[codigo] = { cantidad: 1, descripcion: "", primera: ahora, ultima: ahora };
+  guardarLotes();
+  renderLista();
+  if(navigator.vibrate) navigator.vibrate(80);
+  beep();
+  const it = datosDe(codigo);
+  const extra = [it.color && (it.nombreColor || it.color), it.talle && ("talle " + it.talle)].filter(Boolean).join(" · ");
+  $("ultimo").textContent = "✓ " + (it.desc || ("Artículo " + it.articulo + " (no está en la lista)")) + (extra ? " — " + extra : "") + "  (x" + datos[codigo].cantidad + ")";
+  if(desdeCamara){ $("estadoCam").textContent = "✓ Leído. Seguí con la próxima etiqueta"; $("estadoCam").className = "ok"; }
+}
+function cambiarCantidad(codigo, delta){
+  if(!datos[codigo]) return;
+  datos[codigo].cantidad += delta;
+  if(datos[codigo].cantidad <= 0){
+    if(!confirm("¿Sacar este código del lote?")){ datos[codigo].cantidad = 1; renderLista(); return; }
+    delete datos[codigo];
+  }
+  guardarLotes(); renderLista();
+}
+function cambiarDescripcion(codigo, valor){ if(datos[codigo]){ datos[codigo].descripcion = valor; guardarLotes(); } }
+function borrarCodigo(codigo){
+  if(!confirm("¿Sacar este código del lote?")) return;
+  delete datos[codigo]; guardarLotes(); renderLista();
+}
+function cod(i){ return renderLista.claves[i]; }
+
+function renderContar(){
+  const lote = loteActivo();
+  datos = lote ? lote.items : {};
+  $("sinLote").style.display = lote ? "none" : "block";
+  $("zonaEscaneo").style.display = lote ? "block" : "none";
+  if(lote) $("nombreLote").textContent = lote.nombre;
+  else if(stream && pestana === "contar") detenerCamara();
+  renderLista();
+  renderLotes();
+}
+function renderLista(){
+  const lista = $("lista");
+  if(!lista) return;
+  const claves = Object.keys(datos).sort((a, b) => new Date(datos[b].ultima) - new Date(datos[a].ultima));
+  renderLista.claves = claves;
+  let totalUnidades = 0, totalValor = 0;
+  for(const c of claves){
+    totalUnidades += datos[c].cantidad;
+    const p = datosDe(c).precio;
+    if(p != null) totalValor += p * datos[c].cantidad;
+  }
+  $("totalCodigos").textContent = claves.length;
+  $("totalUnidades").textContent = totalUnidades;
+  $("totalValor").textContent = totalValor ? formatoPrecio(totalValor) : "$0";
+  if(!claves.length){ lista.innerHTML = '<div class="vacio">Todavía no escaneaste ningún código.</div>'; return; }
+  lista.innerHTML = claves.map((codigo, i) => {
+    const item = datos[codigo], d = datosDe(codigo);
+    const titulo = d.desc ? esc(d.desc) : ("Artículo " + esc(d.articulo || codigo) + " — no está en la lista");
+    const attrs = [];
+    if(d.articulo) attrs.push("Art. " + esc(d.articulo));
+    if(d.color) attrs.push("color <b>" + esc(d.nombreColor ? d.nombreColor + " (" + d.color + ")" : d.color) + "</b>");
+    if(d.talle) attrs.push("talle <b>" + esc(d.talle) + "</b>");
+    const precio = formatoPrecio(d.precio);
+    const n = enLince(d);
+    const lince = n === null ? "" : `<div class="item-lince">En LINCE: <b style="color:${n > 0 ? "var(--verde)" : "var(--rojo)"}">${fmt(n)}</b></div>`;
+    return `<div class="card item">
+      <div class="item-top"><div class="q">
+        <div class="item-desc-art ${d.desc ? "" : "sindato"}">${titulo}</div>
+        <div class="item-atributos">${attrs.join(" · ")}${precio ? ' · <span class="item-precio">' + precio + "</span>" : ""}</div>
+        ${lince}
+        <div class="item-fecha">Se leyó: ${esc(verCrudo(codigo))} · ${formatoFecha(item.ultima)}</div>
+      </div><button class="borrar" type="button" onclick="borrarCodigo(cod(${i}))">✕</button></div>
+      <input class="item-desc" placeholder="Nota (opcional)" value="${esc(item.descripcion)}" onchange="cambiarDescripcion(cod(${i}), this.value)">
+      <div class="stepper"><button type="button" onclick="cambiarCantidad(cod(${i}), -1)">−</button><span>${item.cantidad}</span><button type="button" onclick="cambiarCantidad(cod(${i}), 1)">+</button></div>
+    </div>`;
+  }).join("");
+}
+function unidadesDe(lote){ return Object.values(lote.items).reduce((s, it) => s + it.cantidad, 0); }
+function renderLotes(){
+  const lotes = [...estado.lotes].sort((a, b) => b.id - a.id);
+  const cerrados = lotes.filter(l => l.cerrado);
+  let h = "<h2>📋 Lotes guardados en este celular</h2>";
+  if(!lotes.length) h += '<div class="vacio">Todavía no hay lotes.</div>';
+  h += lotes.map(l => `<div class="lote">
+      <div class="lote-nombre">${esc(l.nombre)}<span class="etq ${l.cerrado ? "etq-cerrado" : "etq-abierto"}">${l.cerrado ? "CERRADO" : "ABIERTO"}</span></div>
+      <div class="lote-info">${unidadesDe(l)} prendas · ${Object.keys(l.items).length} ${Object.keys(l.items).length === 1 ? "código" : "códigos"} · empezado ${formatoFecha(l.creado)}${l.cerrado ? " · cerrado " + formatoFecha(l.cerrado) : ""}</div>
+      <div class="lote-acc">
+        <button type="button" onclick="bajarLote(${l.id})">⬇ Planilla</button>
+        ${l.cerrado ? `<button type="button" onclick="reabrirLote(${l.id})">↩ Reabrir</button>` : ""}
+        <button type="button" class="rojo" onclick="borrarLote(${l.id})">🗑 Borrar</button>
+      </div></div>`).join("");
+  if(cerrados.length > 1) h += '<button type="button" class="btn-ancho" onclick="bajarTodos()">⬇ Planilla con TODOS los lotes cerrados</button>';
+  $("panelLotes").innerHTML = h;
+}
+function nuevoLote(){
+  const n = estado.lotes.length + 1;
+  const nombre = prompt("Nombre del lote (por ejemplo: Pared izquierda, Depósito…)", "Lote " + n);
+  if(nombre === null) return;
+  const id = Date.now();
+  estado.lotes.push({ id, nombre: nombre.trim() || ("Lote " + n), creado: new Date().toISOString(), cerrado: null, items: {} });
+  estado.activo = id;
+  guardarLotes(); $("ultimo").textContent = ""; renderContar(); scrollTo(0, 0);
+}
+function renombrarLote(){
+  const l = loteActivo(); if(!l) return;
+  const nombre = prompt("Nombre del lote", l.nombre);
+  if(nombre === null || !nombre.trim()) return;
+  l.nombre = nombre.trim(); guardarLotes(); renderContar();
+}
+async function cerrarLote(){
+  const l = loteActivo(); if(!l) return;
+  if(!Object.keys(l.items).length){
+    if(confirm("El lote está vacío. ¿Lo borro?")){ estado.lotes = estado.lotes.filter(x => x.id !== l.id); estado.activo = null; guardarLotes(); renderContar(); }
+    return;
+  }
+  if(!confirm(`¿Cerrar el lote "${l.nombre}" con ${unidadesDe(l)} prendas?\nSe baja la planilla en Excel.`)) return;
+  l.cerrado = new Date().toISOString();
+  estado.activo = null;
+  guardarLotes();
+  await bajarLote(l.id);
+  renderContar();
+  $("panelLotes").scrollIntoView({ behavior: "smooth" });
+}
+function reabrirLote(id){
+  const l = estado.lotes.find(x => x.id === id); if(!l) return;
+  const abierto = loteActivo();
+  if(abierto && !confirm(`Ya está abierto "${abierto.nombre}". Se va a cerrar para reabrir "${l.nombre}". ¿Seguimos?`)) return;
+  if(abierto) abierto.cerrado = new Date().toISOString();
+  l.cerrado = null; estado.activo = id;
+  guardarLotes(); renderContar(); scrollTo(0, 0);
+}
+function borrarLote(id){
+  const l = estado.lotes.find(x => x.id === id); if(!l) return;
+  if(!confirm(`¿Borrar el lote "${l.nombre}" (${unidadesDe(l)} prendas)? No se puede deshacer.`)) return;
+  estado.lotes = estado.lotes.filter(x => x.id !== id);
+  if(estado.activo === id) estado.activo = null;
+  guardarLotes(); renderContar();
+}
+// Hoja "Detalle": un renglón por código. comparar.html lee esta hoja.
+function hojaDetalle(lotes){
+  const filas = [];
+  for(const l of lotes){
+    for(const r of renglonesDe(l)){
+      const info = infoArticulo(r.articulo);
+      filas.push({
+        "Lote": l.nombre, "Artículo": r.articulo, "Descripción": info.desc, "Color": r.color,
+        "Nombre color": nombreColor(r.color), "Talle": r.talle, "Cantidad": r.cantidad,
+        "Precio venta": info.precio != null ? info.precio : "", "Subtotal": info.precio != null ? info.precio * r.cantidad : "",
+        "Nota": r.nota, "Código de barra": r.codigo
+      });
+    }
+  }
+  filas.sort((a, b) => compararArticulos(a["Artículo"], b["Artículo"]) || a["Color"].localeCompare(b["Color"]) || compararTalles(a["Talle"], b["Talle"]));
+  const hoja = XLSX.utils.json_to_sheet(filas, { header: ["Lote","Artículo","Descripción","Color","Nombre color","Talle","Cantidad","Precio venta","Subtotal","Nota","Código de barra"] });
+  hoja["!cols"] = [{wch:16},{wch:13},{wch:30},{wch:6},{wch:16},{wch:7},{wch:9},{wch:12},{wch:12},{wch:20},{wch:22}];
+  return hoja;
+}
+// la librería de Excel se baja aparte; si todavía no llegó se espera un poco
+async function esperarXLSX(){
+  for(let i = 0; i < 100 && !window.XLSX; i++) await new Promise(r => setTimeout(r, 100));
+  if(!window.XLSX) throw new Error("No se pudo bajar el armador de planillas (¿hay internet?). El lote quedó guardado: probá ⬇ Planilla más tarde.");
+}
+async function bajarPlanilla(lotes, titulo, archivo){
+  try{ await esperarXLSX(); }catch(e){ alert(e.message); return; }
+  const libro = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(libro, hojaPlanilla(lotes.flatMap(renglonesDe), titulo), "Planilla");
+  XLSX.utils.book_append_sheet(libro, hojaDetalle(lotes), "Detalle");
+  XLSX.writeFile(libro, archivo);
+}
+async function bajarLote(id){
+  const l = estado.lotes.find(x => x.id === id); if(!l) return;
+  if(!Object.keys(l.items).length){ alert("Ese lote está vacío."); return; }
+  const fecha = new Date(l.cerrado || Date.now()).toISOString().slice(0, 10);
+  await bajarPlanilla([l], `Stock tomado — lote "${l.nombre}" — ${formatoFecha(l.cerrado || new Date().toISOString())}`, `stock_${nombreArchivo(l.nombre)}_${fecha}.xlsx`);
+}
+async function bajarTodos(){
+  const cerrados = estado.lotes.filter(l => l.cerrado && Object.keys(l.items).length);
+  if(!cerrados.length){ alert("No hay lotes cerrados."); return; }
+  const fecha = new Date().toISOString().slice(0, 10);
+  await bajarPlanilla(cerrados, `Stock tomado — ${cerrados.length} lotes: ${cerrados.map(l => l.nombre).join(", ")}`, `stock_todos_los_lotes_${fecha}.xlsx`);
+}
+$("btnNuevoLote").addEventListener("click", nuevoLote);
+$("btnRenombrar").addEventListener("click", renombrarLote);
+$("btnCerrarLote").addEventListener("click", cerrarLote);
+$("formManual").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = $("inputManual").value.trim();
+  if(!v) return;
+  agregarCodigo(v.toUpperCase(), false);
+  $("inputManual").value = "";
+});
+// otra pestaña o ventana cambió los lotes: releer
+window.addEventListener("storage", e => {
+  if(e.key !== CLAVE_LOTES) return;
+  try{ estado = JSON.parse(e.newValue) || { lotes: [], activo: null }; }catch(x){}
+  renderContar();
+});
+
 let pedidoInstalar = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedidoInstalar = e; $("btnInstalar").style.display = "block"; });
 $("btnInstalar").addEventListener("click", async () => {
@@ -792,6 +1141,11 @@ if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch
 
 let guardada = "";
 try{ guardada = localStorage.getItem(CLAVE_STOCK) || ""; }catch(e){}
+// pestaña inicial: la de la dirección (#contar, viene de Control de Stock) o la última usada
+let inicial = (location.hash || "").replace("#", "");
+if(!inicial){ try{ inicial = localStorage.getItem("stockMioPestana") || ""; }catch(e){} }
+irA(inicial || "consultar");
+renderContar();
 if(guardada) cargar(guardada); else { verPantalla("clave"); $("fecha").textContent = "Falta la contraseña"; }
 </script>
 </body>
